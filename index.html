@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zaki | Player Card</title>
+  <style>
+    :root {
+      --bg: #0b0e17;
+      --card: #131826;
+      --card-2: #181f33;
+      --border: #26314a;
+      --text: #f3f6fc;
+      --muted: #9aa7c7;
+      --accent: #38bdf8;
+      --bar-1: #ef4444;
+      --bar-2: #6366f1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #171e35 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 40px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      height: 360px;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: contrast(1.05) brightness(0.88);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 14, 23, 0.95) 0%, rgba(11, 14, 23, 0.15) 55%, rgba(11, 14, 23, 0.4) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+    }
+
+    .top-badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pill {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    .hero-bottom h1 {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.05;
+    }
+
+    .hero-bottom p {
+      color: #d1daf0;
+      font-size: 14px;
+      margin: 6px 0 14px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-primary, .btn-secondary {
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1120;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Thumbnails */
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .thumb {
+      height: 78px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: 0.2s;
+    }
+
+    .thumb.active {
+      border-color: var(--accent);
+      opacity: 1;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #93a3c7;
+      text-transform: uppercase;
+      margin-bottom: -6px;
+      padding-left: 4px;
+    }
+
+    /* Player Card */
+    .player-card {
+      background: linear-gradient(145deg, #171f36, #101626);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .player-img {
+      width: 100%;
+      height: 195px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .player-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .player-info h2 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .stat {
+      margin-bottom: 10px;
+    }
+
+    .stat:last-child {
+      margin-bottom: 0;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .bar-bg {
+      height: 7px;
+      background: #232d45;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--bar-1), var(--bar-2));
+    }
+
+    /* Connect Buttons */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.15s ease;
+    }
+
+    .link-card:active {
+      transform: scale(0.98);
+    }
+
+    .link-card.snapchat {
+      background: #facc15;
+      color: #111827;
+      border-color: #eab308;
+    }
+
+    .link-card.telegram {
+      background: #229ed9;
+      color: #ffffff;
+      border-color: #1d8cc2;
+    }
+
+    .link-text h3 {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .link-text p {
+      font-size: 12px;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .action-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: inherit;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+    }
+
+    .snapchat .action-btn {
+      background: rgba(0, 0, 0, 0.12);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #22c55e;
+      color: #052e16;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      bottom: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero -->
+    <div class="hero">
+      <img id="mainHeroImg" src="pic1.jpg" alt="Zaki" />
+      <div class="hero-overlay">
+        <div class="top-badges">
+          <div class="pill"><span class="dot"></span> Actif</div>
+          <div class="pill">@xx_zaki.__.xx</div>
+        </div>
+        <div class="hero-bottom">
+          <h1>Zaki</h1>
+          <p>Always chasing the next level.</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#connect">Connecter</a>
+            <a class="btn-secondary" href="#card">Player Card</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gallery Thumbnails -->
+    <div class="thumbs">
+      <div class="thumb active" onclick="setHero('pic1.jpg', this)">
+        <img src="pic1.jpg" alt="Photo 1" />
+      </div>
+      <div class="thumb" onclick="setHero('pic2.jpg', this)">
+        <img src="pic2.jpg" alt="Photo 2" />
+      </div>
+      <div class="thumb" onclick="setHero('pic3.jpg', this)">
+        <img src="pic3.jpg" alt="Photo 3" />
+      </div>
+    </div>
+
+    <!-- Player Card -->
+    <div id="card" class="section-title">Player Card</div>
+    <div class="player-card">
+      <div class="player-img">
+        <img src="pic1.jpg" alt="Zaki Card" />
+      </div>
+      <div class="player-info">
+        <h2>ZAKI #</h2>
+
+        <div class="stat">
+          <div class="stat-row"><span>Dribbling</span><span>83</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 83%;"></div></div>
+        </div>
+        <div class="stat">
+          <div class="stat-row"><span>Speed</span><span>81</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 81%;"></div></div>
+        </div>
+        <div class="stat">
+          <div class="stat-row"><span>Game sense</span><span>85</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 85%;"></div></div>
+        </div>
+        <div class="stat">
+          <div class="stat-row"><span>Clutch</span><span>86</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 86%;"></div></div>
+        </div>
+        <div class="stat">
+          <div class="stat-row"><span>Style</span><span>92</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 92%;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Connect -->
+    <div id="connect" class="section-title">Connecter</div>
+    <div class="links">
+      <a class="link-card snapchat" href="https://snapchat.com/t/fYkOoquy" target="_blank">
+        <div class="link-text">
+          <h3>Snapchat</h3>
+          <p>Ajoute-moi sur Snap</p>
+        </div>
+        <span class="action-btn">Ajouter</span>
+      </a>
+
+      <a class="link-card telegram" href="https://t.me/+213557353116" target="_blank">
+        <div class="link-text">
+          <h3>Telegram</h3>
+          <p>+213 557 35 31 16</p>
+        </div>
+        <span class="action-btn">Ouvrir</span>
+      </a>
+
+      <div class="link-card" onclick="copyText('Free Fire • eFootball • Minecraft • Roblox', 'Liste des jeux copiée !')">
+        <div class="link-text">
+          <h3>Jeux</h3>
+          <p>FREE FIRE • EFOOTBALL • MINECRAFT • ROBLOX</p>
+        </div>
+        <button class="action-btn" type="button">Copier</button>
+      </div>
+
+      <a class="link-card" href="https://instagram.com/xx_zaki.__.xx" target="_blank">
+        <div class="link-text">
+          <h3>Instagram</h3>
+          <p>@xx_zaki.__.xx</p>
+        </div>
+        <span class="action-btn">Suivre</span>
+      </a>
+
+      <a class="link-card" href="https://www.tiktok.com/@zaki__dja021" target="_blank">
+        <div class="link-text">
+          <h3>TikTok</h3>
+          <p>@zaki__dja021</p>
+        </div>
+        <span class="action-btn">Voir</span>
+      </a>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Copié !</div>
+
+  <script>
+    function setHero(src, el) {
+      document.getElementById('mainHeroImg').src = src;
+      document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function copyText(text, msg) {
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2000);
+      });
+    }
+  </script>
+</body>
+</html>
